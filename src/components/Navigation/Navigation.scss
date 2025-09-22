@@ -1,0 +1,332 @@
+// .navigation-container {
+//   box-shadow: 0px 0px 10px 0px #0000000d;
+//   display: flex;
+//   flex-wrap: inherit;
+//   align-items: center;
+//   border-radius: 16px;
+//   min-height: 80px;
+//   .navigation-logo{
+//     max-width: 100%;
+//   }
+//   .navigation-search {
+//     max-width: 415px;
+//     width: 100%;
+//     background-image: url("../../assets/images/Nav-Search.svg");
+//     background-size: 16px auto;
+//     background-repeat: no-repeat;
+//     background-position: 15px;
+//     padding-left: 38px !important;
+//     border: 1px solid #0000001A !important;
+//     border-radius: 12px !important;
+//     font-family: "Poppins", sans-serif;
+//     font-size: 14px;
+//     font-weight: 400;
+//     line-height: 20px;
+//     max-height: 46px;
+//     &::placeholder {
+//       color: var(--input-text);
+//     }
+//     &::-webkit-search-cancel-button {
+//       -webkit-appearance: none;
+//     }
+//   }
+//   .navigation-controls {
+//     .nav-link {
+//       .icon-container {
+//         padding: 6px;
+//         width: 45px;
+//         margin: 0 auto;
+//         &.icon {
+//           img {
+//             max-width: 30px;
+            
+//           }
+//         }
+//         &.profile {
+//           img {
+//             max-width: 20px;
+//             object-fit: cover;
+//           }
+//         }
+//       }
+//       .link-text {
+//         font-family: "Poppins", sans-serif;
+//         color: var(--input-text);
+//         font-size: 12px;
+//         font-weight: 500;
+//         text-align: center;
+//       }
+//       .active-icon {
+//         display: none;
+//       }
+//       .inactive-icon {
+//         display: block;
+//       }
+//       &.active {
+//         .icon-container {
+//           background: #8484841a;
+//         }
+//         .link-text {
+//           color: var(--clr-primary);
+//         }
+//         .active-icon {
+//           display: block;
+//         }
+//         .inactive-icon {
+//           display: none;
+//         }
+//       }
+//       &:focus-visible {
+//         box-shadow: none;
+//       }
+//     }
+//   }
+//   .coin-container {
+//     position: relative;
+//     height: 40px;
+//     width: 40px;
+//     display: flex;
+//     justify-content: center;
+//     align-items: center;
+//     margin-left: 20px; /* Added margin to separate from navigation links */
+//     .image-1 {
+//       position: absolute;
+//       z-index: 1;
+//     }
+//     .image-2 {
+//       position: absolute;
+//     }
+//     .image-3 {
+//       position: absolute;
+//       right: 4.8px;
+//       width: 30px;
+//     }
+  
+//     .icon-container {
+//       padding: 6px;
+//     }
+//     .coin-text {
+//       display: flex;
+//       align-items: center;
+//       justify-content: center; /* Centered the text horizontally */
+//       position: relative;
+//       font-family: "Abhaya Libre", serif;
+//       font-size: 10px;
+//       font-weight: 800;
+//       text-align: center; /* Explicitly centered text */
+//       color: #090909;
+//       .pp-text {
+//         font-family: "Abhaya Libre", serif;
+//         font-size: 9px;
+//         font-weight: 800;
+//         text-align: center; /* Explicitly centered text */
+//       }
+//     }
+//   }
+  
+// }
+
+.navigation-container {
+  box-shadow: 0px 0px 10px 0px #0000000d;
+  display: flex;
+  flex-wrap: inherit;
+  align-items: center;
+  border-radius: 16px;
+  min-height: 80px;
+  .navigation-logo{
+    max-width: 100%;
+  }
+  .navigation-search {
+    max-width: 415px;
+    width: 100%;
+    background-image: url("../../assets/images/Nav-Search.svg");
+    background-size: 16px auto;
+    background-repeat: no-repeat;
+    background-position: 15px;
+    padding-left: 38px !important;
+    border: 1px solid #0000001A !important;
+    border-radius: 12px !important;
+    font-family: "Poppins", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    max-height: 46px;
+    &::placeholder {
+      color: var(--input-text);
+    }
+    &::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+    }
+  }
+  .navigation-controls {
+    .nav-link {
+      .icon-container {
+        padding: 6px;
+        width: 45px;
+        height: 45px; // Explicit height for consistency
+        display: flex; // Use flex to center content
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+        
+        &.icon {
+          img {
+            max-width: 30px;
+            max-height: 30px; // Ensure height is also constrained
+            object-fit: contain; // Use contain for general icons
+          }
+        }
+        &.profile {
+          img {
+            max-width: 20px; // Make profile image same size as others
+            max-height: 20px; // Ensure height is also constrained
+            object-fit: cover; // Keep cover for profile images
+          }
+        }
+      }
+      .link-text {
+        font-family: "Poppins", sans-serif;
+        color: var(--input-text);
+        font-size: 12px;
+        font-weight: 500;
+        text-align: center;
+        margin-top: 6px; // Add a consistent margin-top for spacing between icon and text
+        
+        // Specific styles for profile link text truncation
+        &.profile-text {
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          max-width: 80px; // Max width for truncation
+          display: block; // Ensure it behaves as a block for max-width and ellipsis
+        }
+      }
+      .active-icon {
+        display: none;
+      }
+      .inactive-icon {
+        display: block;
+      }
+      &.active {
+        .icon-container {
+          background: #8484841a;
+        }
+        .link-text {
+          color: var(--clr-primary);
+        }
+        .active-icon {
+          display: block;
+        }
+        .inactive-icon {
+          display: none;
+        }
+      }
+      &:focus-visible {
+        box-shadow: none;
+      }
+    }
+  }
+  .coin-container {
+    position: relative;
+    height: 60px;
+    width: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: 20px;
+    
+    // Ensure golden background shows even if images fail
+    &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #FFD700, #FFA500, #FF8C00);
+      border-radius: 50%;
+      z-index: 0;
+      opacity: 0.8;
+    }
+    
+    .image-1 {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      max-width: 100%;
+      max-height: 100%;
+    }
+    .image-2 {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      max-width: 100%;
+      max-height: 100%;
+    }
+    .image-3 {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 30px;
+      z-index: 3;
+    }
+  
+    .icon-container {
+      padding: 6px;
+    }
+    .coin-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: "Abhaya Libre", serif;
+      font-weight: 800;
+      text-align: center;
+      color: #090909;
+      z-index: 10;
+      // Removed line-height from here to allow individual control
+
+      .score-value {
+        font-size: 10px;
+        line-height: 1; // Ensure tight line height for the number
+      }
+      
+      .pp-text {
+        font-size: 8px;
+        line-height: 1; // Ensure tight line height for "PP"
+        // margin-top: 0px; // Adjust this value for fine-tuning vertical position
+      }
+    }
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .navigation-container {
+    .coin-container {
+      width: 50px;
+      height: 50px;
+      
+      .coin-text {
+        .score-value {
+          font-size: 9px;
+        }
+        .pp-text {
+          font-size: 7px; // Slightly smaller for mobile
+          margin-top: -1px; // Adjust for mobile
+        }
+      }
+    }
+  }
+}
+
